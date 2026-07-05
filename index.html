@@ -20,10 +20,15 @@ header{
   display:flex;justify-content:space-between;align-items:center;
   padding:14px 4px;border-bottom:3px solid var(--dark);margin-bottom:20px;
 }
-header .logo{font-size:18px;font-weight:900;letter-spacing:2px;color:var(--red);}
+header .logo{font-size:18px;font-weight:900;letter-spacing:2px;color:var(--red);white-space:nowrap;}
 #btn-music{
   background:var(--cream);border:2.5px solid var(--dark);color:var(--dark);
-  border-radius:999px;padding:6px 16px;font-size:14px;font-weight:700;cursor:pointer;
+  border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;cursor:pointer;
+  white-space:nowrap;flex:none;
+}
+@media (max-width:480px){
+  header .logo{font-size:14.5px;letter-spacing:0.5px;}
+  #btn-music{padding:5px 10px;font-size:12px;border-width:2px;}
 }
 #btn-music.on{background:var(--red);border-color:var(--red);color:var(--cream);}
 .screen{display:none;}
@@ -98,7 +103,7 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:var(--peach);lette
 <div class="wrap">
 <header>
   <div class="logo">🏀 SLAM DUNK 心理測驗</div>
-  <button id="btn-music" onclick="toggleMusic()">♪ 音樂 OFF</button>
+  <button id="btn-music" onclick="toggleMusic()">♪ OFF</button>
 </header>
 
 <section id="screen-start" class="screen active">
@@ -616,12 +621,12 @@ function toggleMusic(){
     bgm.play().then(function(){
       musicStarted=true;
       btn.classList.add("on");
-      btn.textContent="♪ 音樂 ON";
+      btn.textContent="♪ ON";
     }).catch(function(){});
   } else {
     bgm.pause();
     btn.classList.remove("on");
-    btn.textContent="♪ 音樂 OFF";
+    btn.textContent="♪ OFF";
   }
 }
 document.getElementById("start-art").innerHTML=ART.start;
